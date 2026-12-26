@@ -1,0 +1,12 @@
+/* Единый источник данных о товарах для главной и каталога. */
+window.PRODUCTS = [
+    { id: "sourdough", name: "Хлеб на закваске", category: "Хлеб", price: 220, weight: "450 г", description: "Долгая ферментация, хрустящая корочка и упругий мякиш. Только мука, вода, соль и наша закваска.", image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=800&q=85", tag: "ХИТ" },
+    { id: "croissant", name: "Круассан классический", category: "Круассаны", price: 180, weight: "75 г", description: "Слоёный, воздушный, с большим количеством сливочного масла. Особенно хорош тёплым.", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=85", tag: "" },
+    { id: "pain-choc", name: "Пэн-о-шоколя", category: "Круассаны", price: 210, weight: "90 г", description: "Нежное слоёное тесто и два брусочка тёмного шоколада внутри.", image: "https://images.unsplash.com/photo-1623334044303-241021148842?w=800&q=85", tag: "" },
+    { id: "cinnamon", name: "Улитка с корицей", category: "Выпечка", price: 190, weight: "110 г", description: "Мягкая сдобная булочка с корицей, тростниковым сахаром и лёгкой глазурью.", image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=800&q=85", tag: "" },
+    { id: "cheesecake", name: "Чизкейк ванильный", category: "Десерты", price: 290, weight: "130 г", description: "Сливочная текстура, натуральная ваниль и тонкая песочная основа.", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=85", tag: "" },
+    { id: "tart", name: "Тарт с ягодами", category: "Десерты", price: 260, weight: "120 г", description: "Хрустящая тарталетка, нежный крем и сезонные ягоды.", image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85", tag: "" },
+    { id: "brioche", name: "Бриошь сливочная", category: "Выпечка", price: 170, weight: "100 г", description: "Невесомая сдобная булочка с золотистой корочкой и сливочным ароматом.", image: "https://images.unsplash.com/photo-1608198093002-ad4e005484df?w=800&q=85", tag: "" },
+    { id: "rye", name: "Ржаной с семечками", category: "Хлеб", price: 240, weight: "500 г", description: "Плотный ароматный хлеб на ржаной закваске с подсолнечными семечками.", image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&q=85", tag: "" }
+];
+window.PRODUCT_CATEGORIES = ["Все товары", "Хлеб", "Круассаны", "Выпечка", "Десерты", "Торты"];

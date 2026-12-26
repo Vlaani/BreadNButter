@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Продукция — Bread & Butter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/analytics.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/catalog.js"></script>
+</head>
+
+<body>
+    <div id="site-header"></div>
+  <main class="page-main">
+    <div class="page-intro">
+      <p class="eyebrow">ИЗ ПЕЧИ С ЛЮБОВЬЮ</p>
+      <h1>Наша <em>продукция</em></h1>
+      <p>Выбирайте любимое — всё готовим небольшими партиями каждый день.</p>
+    </div>
+    <div class="catalog-toolbar"><label class="search-box"><span>⌕</span><input id="catalog-search" type="search"
+          placeholder="Найти что-нибудь вкусное..." autocomplete="off"></label>
+      <div class="filter-row" id="category-filters"></div>
+    </div>
+    <div class="results-line"><span id="results-count"></span><span>Цены указаны за одну порцию</span></div>
+    <div class="product-grid catalog-grid" id="catalog-products"></div>
+    <div class="empty-state hidden" id="empty-state"><span>✳</span>
+      <h2>Ничего не найдено</h2>
+      <p>Попробуйте изменить запрос или выбрать другую категорию.</p><button class="button button-outline"
+        id="reset-filters">Сбросить фильтры</button>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand brand-light" href="index.html"><span
+        class="brand-mark">B</span><span>Bread <i>&</i> Butter</span></a>
+    <p>Свежая выпечка — маленький повод замедлиться.</p><span>© 2026 Bread & Butter</span>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="product-modal">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close"
+        aria-label="Закрыть">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+</body>
+<script defer src="js/header.js"></script>
+
+</html>

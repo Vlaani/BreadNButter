@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bread & Butter — свежая выпечка каждый день.">
+  <title>Bread & Butter — пекарня</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/analytics.js"></script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ПЕКАРНЯ РЯДОМ С ВАМИ</p>
+        <h1>Тепло печи.<br><em>Вкус дома.</em></h1>
+        <p class="hero-text">Каждое утро мы замешиваем тесто, чтобы на вашем столе была свежая выпечка из простых и
+          хороших ингредиентов.
+        </p>
+        <a class="button button-dark btn-second-color btn-round" href="catalog.html" data-track="hero_catalog_click">Смотреть продукцию
+          <span>↗</span>
+        </a>
+        <div class="hero-note"><span class="fresh-dot"></span> Выпекаем небольшими партиями каждый день</div>
+      </div>
+      <div class="hero-art">
+        <div class="sun-disc"></div>
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&q=85"
+            alt="Свежий ремесленный хлеб"></div>
+        <div class="round-stamp">FRESH<br>EVERY<br>DAY</div>
+        <div class="hero-caption">Хлеб, который<br>собирает вместе.</div>
+      </div>
+    </section>
+    <section class="section popular-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ВЫБИРАЮТ ЧАЩЕ ВСЕГО</p>
+          <h2>Любимые <em>вкусности</em></h2>
+        </div><a class="text-link" href="catalog.html">Весь каталог <span>↗</span></a>
+      </div>
+      <div class="product-grid" id="popular-products"></div>
+    </section>
+    <section class="category-band">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ЧТО-ТО К ЧАЮ И НЕ ТОЛЬКО</p>
+          <h2>Найдётся <em>для каждого</em></h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        <a class="category-card category-bread" href="catalog.html?category=Хлеб"><span>01 / КАЖДЫЙ
+            ДЕНЬ</span><strong>Хлеб</strong><b>↗</b></a>
+        <a class="category-card category-croissant" href="catalog.html?category=Круассаны"><span>02 / СЛОИСТОЕ
+            СЧАСТЬЕ</span><strong>Круассаны</strong><b>↗</b></a>
+        <a class="category-card category-dessert" href="catalog.html?category=Десерты"><span>03 / МАЛЕНЬКАЯ
+            РАДОСТЬ</span><strong>Десерты</strong><b>↗</b></a>
+      </div>
+    </section>
+    <section class="about-strip">
+      <div class="about-photo"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&q=85"
+          alt="Выпечка в пекарне"></div>
+      <div class="about-copy">
+        <p class="eyebrow">НАША ФИЛОСОФИЯ</p>
+        <h2>Хорошее начинается <em>с простого.</em></h2>
+        <p>Мука, вода, масло, время и внимание к деталям. Мы верим, что настоящая выпечка не нуждается в лишнем — только
+          в качественных ингредиентах и заботливых руках.</p><a href="catalog.html" class="text-link">Попробовать самим
+          <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-light" href="index.html"><span
+        class="brand-mark">B</span><span>Bread <i>&</i> Butter</span></a>
+    <p>Свежая выпечка — маленький повод замедлиться.</p><span>© 2026 Bread & Butter</span>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+<script defer src="js/header.js"></script>
+
+</html>
