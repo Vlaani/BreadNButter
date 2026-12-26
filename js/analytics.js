@@ -10,7 +10,7 @@ const gaReady = /^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID) && window.GA_MEAS
 if (gaReady) {
   const s = document.createElement("script");
   s.async = true;
-  s.src = "https://googletagmanager.com" + window.GA_MEASUREMENT_ID;
+  s.src = "https://googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
   document.head.appendChild(s);
   
   gtag("js", new Date());
