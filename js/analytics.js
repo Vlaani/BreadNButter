@@ -15,7 +15,7 @@ if (gaReady) {
   
   gtag("js", new Date());
   // Отключаем автоматический page_view при инициализации, так как отправляем его вручную ниже
-  gtag("config", window.GA_MEASUREMENT_ID, { send_page_view: false });
+  gtag("config", window.GA_MEASUREMENT_ID);
 }
 
 window.trackEvent = function(name, params = {}) {
@@ -33,7 +33,7 @@ window.trackPage = function() {
 };
 
 function initAnalytics() {
-  trackPage();
+  //trackPage();
   document.querySelectorAll("[data-not-ready]").forEach(el => {
     el.addEventListener("click", e => {
       e.preventDefault();
