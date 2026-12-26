@@ -10,6 +10,8 @@
     const save = c => {
         localStorage.setItem(KEY, JSON.stringify(c));
         updateHeader();
+        //BB.setQty(id, qty);
+        window.dispatchEvent(new CustomEvent("bb-cart-updated"));
     };
     const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
     const total = c => Object.entries(c).reduce((s, [id, q]) => s + (window.PRODUCTS.find(p => p.id === id)?.price || 0) * q, 0);
@@ -63,7 +65,7 @@
 
     function card(p) {
         const q = read()[p.id] || 0;
-        return `<article class="product-card" data-product="${p.id}"><button class="product-image" data-open-product="${p.id}" aria-label="Подробнее: ${p.name}">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}<img src="${p.image}" alt="${p.name}" loading="lazy"></button><div class="product-info"><div><p class="product-category">${p.category} · ${p.weight}</p><h3><button class="product-name" data-open-product="${p.id}">${p.name}</button></h3></div><div class="product-buy"><strong>${money(p.price)}</strong>${qtyControl(p.id, q)}</div></div></article>`;
+        return `<article class="product-card" data-product="${p.id}" data-product-id="${p.id}"><button class="product-image" data-open-product="${p.id}" aria-label="Подробнее: ${p.name}">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}<img src="${p.image}" alt="${p.name}" loading="lazy"></button><div class="product-info"><div><p class="product-category">${p.category} · ${p.weight}</p><h3 style="margin: auto;"><button class="product-name" data-open-product="${p.id}">${p.name}</button></h3></div><div class="product-buy"><strong>${money(p.price)}</strong>${qtyControl(p.id, q)}</div></div></article>`;
     }
 
     function qtyControl(id, q) {
@@ -85,7 +87,24 @@
             }]
         });
         content.innerHTML = `<img class="modal-image" src="${p.image}" alt="${p.name}"><div class="modal-details"><p class="product-category">${p.category} · ${p.weight}</p><h2 id="modal-title">${p.name}</h2><p>${p.description}</p><div class="product-buy"><strong>${money(p.price)}</strong>${qtyControl(p.id, read()[p.id] || 0)}</div></div>`;
+        content.style = 'display: contents;';
         modal.classList.remove("hidden");
+    }
+
+    function refreshCatalogCard(id) {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        document
+            .querySelectorAll(`.product-card[data-product-id="${CSS.escape(id)}"]`)
+            .forEach(cardEl => {
+                // keep the card in place, only re-render its buy area if it exists
+                const buy = cardEl.querySelector(".product-buy");
+                if (buy) {
+                    buy.innerHTML = `<strong>${money(p.price)}</strong>${qtyControl(id, read()[id] || 0)}`;
+                } else {
+                    cardEl.outerHTML = card(p);
+                }
+            });
     }
 
     function closeModal() {
@@ -95,12 +114,25 @@
         const addBtn = e.target.closest("[data-add]");
         if (addBtn) {
             e.stopPropagation();
-            add(addBtn.dataset.add);
-            const cardEl = addBtn.closest(".product-card");
-            if (cardEl) {
-                const p = PRODUCTS.find(x => x.id === addBtn.dataset.add);
-                cardEl.outerHTML = card(p);
+            const id = addBtn.dataset.add;
+            add(id);
+
+            const p = PRODUCTS.find(x => x.id === id);
+            const inModal = addBtn.closest(".modal-details");
+
+            if (inModal) {
+                // modal is open: swap the button for the qty control inside the modal
+                const next = read()[id] || 0;
+                inModal.querySelector(".product-buy") &&
+                    (inModal.querySelector(".product-buy").innerHTML =
+                        `<strong>${money(p.price)}</strong>${qtyControl(id, next)}`);
+            } else {
+                const cardEl = addBtn.closest(".product-card");
+                if (cardEl && p) cardEl.outerHTML = card(p);
             }
+
+            // always refresh the card in the catalog grid (if visible)
+            refreshCatalogCard(id);
             return;
         }
         const qty = e.target.closest("[data-qty]");
@@ -112,12 +144,8 @@
             setQty(id, next);
             const c = qty.closest("[data-qty-control]");
             if (c) c.outerHTML = qtyControl(id, next);
-            const cardEl = document.querySelector(`.product-card[data-product="${id}"]`);
-            if (cardEl) {
-                const buy = cardEl.querySelector(".product-buy");
-                buy.innerHTML = `<strong>${money(PRODUCTS.find(p => p.id === id).price)}</strong>${qtyControl(id, next)}`;
-            }
             if (delta < 0 && next === 0) trackItem("remove_from_cart", id, 1);
+            refreshCatalogCard(id);
             return;
         }
         const opener = e.target.closest("[data-open-product]");

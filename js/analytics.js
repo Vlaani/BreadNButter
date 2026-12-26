@@ -1,6 +1,6 @@
 /* Вставьте Measurement ID GA4 (формат G-XXXXXXXXXX) перед публикацией.
    Пока ID не задан, события доступны в консоли и dataLayer для проверки. */
-window.GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // Замените на свой ID или оставьте заглушку.
+window.GA_MEASUREMENT_ID = "G-6C2H7C64EG"; // Замените на свой ID или оставьте заглушку.
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 window.gtag = gtag;
