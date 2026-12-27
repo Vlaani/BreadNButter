@@ -11,6 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const normalize = s => String(s || "").toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/-/g, "").trim();
 
+    search.addEventListener("input", render);
+    search.addEventListener("search", render);
+
     filters.innerHTML = PRODUCT_CATEGORIES.map(c => `<button class="filter-chip ${c === category ? "selected" : ""}" data-category="${c}">${c}</button>`).join("");
 
     filters.addEventListener("click", e => {
