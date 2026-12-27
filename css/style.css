@@ -88,9 +88,10 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 96px;
-  font-size: 15px;
+  gap: 6%;
+  font-size: 14px;
   color: #56554e;
+  margin: 10px 10px;
 }
 
 .main-nav a:hover,
@@ -103,12 +104,7 @@ sup {
     font-size: 9px
 }
 
-.header-actions {
-    display: flex;
-    gap: 22px;
-    align-items: center;
-    font-size: 15px
-}
+
 
 .login-link {
     color: var(--muted)
@@ -1055,9 +1051,7 @@ h2 em {
         font-size: 12px
     }
 
-    .header-actions {
-        gap: 12px
-    }
+
 
     .login-link {
         display: none
@@ -1108,7 +1102,7 @@ h2 em {
     }
 }
 
-@media(max-width:650px) {
+@media(max-width:780px) {
     .site-header {
         height: 68px
     }
@@ -1134,9 +1128,7 @@ h2 em {
         display: flex
     }
 
-    .header-actions {
-        gap: 10px
-    }
+
 
     .cart-link {
         font-size: 0;
@@ -1151,9 +1143,7 @@ h2 em {
     gap: 6px;
     font-size: 13px; /* вместо font-size: 0 */
     }
-    .cart-label {
-    display: none; /* скрываем только слово «Корзина» */
-    }
+
     .cart-total {
     font-size: 10px;
     }
@@ -1359,8 +1349,7 @@ h2 em {
     }
 }
 
-.brand,
-.header-actions {
+.brand {
   flex: 0 0 auto;
 }
 
@@ -1400,6 +1389,7 @@ h2 em {
 .range-filter {
     flex: 1 1 240px;
     max-width: 320px;
+    max-height: fit-content;
 }
 
 .range-filter-head {
@@ -1907,7 +1897,7 @@ h2 em {
     color: #fff;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 780px) {
     .product-modal {
         grid-template-columns: 1fr;
         max-width: 420px;
@@ -1940,5 +1930,77 @@ h2 em {
 
     .catalog-side-cart {
         display: none;
+    }
+}
+
+/* ---------- Header actions (desktop) ---------- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 23px;
+    line-height: 1;
+    padding: 6px;
+}
+
+/* ---------- Mobile header ---------- */
+@media (max-width: 780px) {
+    .site-header {
+        height: 68px;
+        padding: 0 4%;
+        gap: 10px;
+    }
+
+    /* навигация — выпадающая панель под шапкой */
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 20px 6%;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        font-size: 14px;
+        z-index: 10;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+    }
+
+    .main-nav.nav-open {
+        display: flex;
+    }
+
+    /* бургер видим только на мобильных */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* корзина остаётся в шапке */
+    .header-actions {
+        gap: 10px;
+    }
+
+    .cart-link {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+
+    .cart-total {
+        font-size: 10px;
+        color: var(--muted);
+    }
+
+    .cart-count {
+        font-size: 10px;
     }
 }
