@@ -1052,7 +1052,7 @@ h2 em {
 
     .main-nav {
         gap: 13px;
-        font-size: 10px
+        font-size: 12px
     }
 
     .header-actions {
@@ -1930,5 +1930,15 @@ h2 em {
     .modal-close {
         right: 10px;
         top: 10px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .catalog-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-side-cart {
+        display: none;
     }
 }
